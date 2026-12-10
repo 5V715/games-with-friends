@@ -468,6 +468,20 @@ export function createBomberUI(ctx) {
     hud = root.querySelector('.bm-hud');
     overlay = root.querySelector('.bm-overlay');
     bindPad(root.querySelector('.bm-pad'));
+    // Size the arena in JS: browsers disagree on sizing a canvas by its height
+    // inside a grid track (Firefox made the middle column too wide and pushed
+    // the field under the buttons). It takes the free height, but leaves the
+    // side columns room for the pad and the buttons.
+    const fit = () => {
+      const stage = root.querySelector('.bm-stage');
+      const side = Math.max(root.querySelector('.bm-pad').offsetWidth, root.querySelector('.bm-btns').offsetWidth) + 24;
+      const h = root.clientHeight - hud.offsetHeight - 8;
+      const w = Math.floor(Math.max(120, Math.min(h * W / H, root.clientWidth - 2 * side)));
+      root.style.setProperty('--bm-w', `${w}px`);
+      stage.style.height = `${Math.floor(w * H / W)}px`;
+    };
+    new ResizeObserver(fit).observe(root);
+    fit();
     bindButton(root.querySelector('.bm-btn.a'), 'a');
     bindButton(root.querySelector('.bm-btn.b'), 'b');
     sprites ||= buildSprites();

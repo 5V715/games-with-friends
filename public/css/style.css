@@ -1188,7 +1188,7 @@ dialog.sheet > .btn { width: 100%; }
 .bomber {
   position: absolute; inset: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) var(--bm-w, 50vw) minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   background: var(--felt-dark);
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
@@ -1210,9 +1210,9 @@ dialog.sheet > .btn { width: 100%; }
 .bm-stats em { color: #e58cff; font-style: normal; }
 .bm-ico { width: 18px; height: 18px; vertical-align: -4px; image-rendering: pixelated; margin-right: 1px; }
 
-.bm-stage { grid-column: 2; grid-row: 2; position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 0 0 6px; }
+.bm-stage { grid-column: 2; grid-row: 2; align-self: center; position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; }
 .bm-stage canvas {
-  display: block; height: 100%; max-height: 100%; aspect-ratio: 15 / 13; width: auto; max-width: 62vw;
+  display: block; width: 100%; height: 100%;
   image-rendering: pixelated; object-fit: contain; border-radius: 4px; box-shadow: 0 4px 18px #000a;
 }
 .bm-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
